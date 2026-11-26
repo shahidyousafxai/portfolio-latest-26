@@ -1,7 +1,7 @@
 import { useInView, useMotionValue, useSpring } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 
-export default function AnimatedCounter({ value, suffix = '' }) {
+export default function AnimatedCounter({ value, prefix = '', suffix = '' }) {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, amount: 0.6 })
   const motionValue = useMotionValue(0)
@@ -18,6 +18,7 @@ export default function AnimatedCounter({ value, suffix = '' }) {
 
   return (
     <span ref={ref}>
+      {prefix}
       {display}
       {suffix}
     </span>

@@ -16,17 +16,22 @@ export default function SectionHeading({ eyebrow, title, index }) {
             <p className="font-mono text-sm uppercase tracking-widest text-accent-soft">{eyebrow}</p>
           )}
         </motion.div>
-        <div className="overflow-hidden">
+        {/* Watch the clipping wrapper, not the h2: the h2 starts translated out of
+            this overflow-hidden box, so it never counts as "in view" on its own. */}
+        <motion.div
+          className="overflow-hidden"
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.6 }}
+        >
           <motion.h2
-            initial={{ y: '110%' }}
-            whileInView={{ y: '0%' }}
-            viewport={{ once: true, amount: 0.6 }}
+            variants={{ hidden: { y: '110%' }, show: { y: '0%' } }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="text-3xl font-semibold text-heading sm:text-4xl"
           >
             {title}
           </motion.h2>
-        </div>
+        </motion.div>
       </div>
       {index && (
         <motion.span

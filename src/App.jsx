@@ -3,7 +3,6 @@ import Footer from './components/Footer'
 import Navbar from './components/Navbar'
 import ScrollProgress from './components/ScrollProgress'
 import { useLenis } from './lib/useLenis'
-import About from './sections/About'
 import Contact from './sections/Contact'
 import Education from './sections/Education'
 import Experience from './sections/Experience'
@@ -20,11 +19,10 @@ function App() {
       <Navbar />
       <main>
         <Hero />
-        <About />
-        <Experience />
-        <Education />
         <Skills />
+        <Experience />
         <Projects />
+        <Education />
         <Contact />
       </main>
       <Footer />

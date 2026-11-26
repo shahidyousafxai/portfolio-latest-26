@@ -1,12 +1,24 @@
 import { Mail, Phone } from 'lucide-react'
-import { LinkedinIcon, WhatsappIcon } from '../components/icons'
+import { GithubIcon, LinkedinIcon, MediumIcon, WhatsappIcon } from '../components/icons'
 
 export const socials = [
   {
     icon: LinkedinIcon,
-    href: 'https://linkedin.com/in/shahidyousafxai',
+    href: 'https://www.linkedin.com/in/shahidyousafxai/',
     label: 'LinkedIn',
     display: 'LinkedIn',
+  },
+  {
+    icon: GithubIcon,
+    href: 'https://github.com/ShahidYousafxai',
+    label: 'GitHub',
+    display: 'GitHub',
+  },
+  {
+    icon: MediumIcon,
+    href: 'https://medium.com/@shahidyousafxai',
+    label: 'Medium',
+    display: 'Medium',
   },
   {
     icon: Mail,
