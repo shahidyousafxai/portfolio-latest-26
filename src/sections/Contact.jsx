@@ -237,7 +237,7 @@ function StatusCard() {
           >
             <span className="text-accent-soft">"{key}"</span>
             <span className="text-text-muted">: </span>
-            <span className={type === 'bool' ? 'text-[#febc2e]' : 'text-heading'}>{value}</span>
+            <span className={type === 'bool' ? 'text-warn' : 'text-heading'}>{value}</span>
             {i < lines.length - 1 && <span className="text-text-muted">,</span>}
           </motion.span>
         ))}
@@ -278,7 +278,7 @@ function LocalTimeCard() {
         <p className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-text-muted">
           <Clock size={12} /> Local time · Lahore
         </p>
-        <Icon size={18} className={isDay ? 'text-[#febc2e]' : 'text-accent-soft'} />
+        <Icon size={18} className={isDay ? 'text-warn' : 'text-accent-soft'} />
       </div>
       <p className="mt-3 font-mono text-4xl font-semibold text-heading">{time}</p>
       <p className="mt-1 text-sm text-text-muted">

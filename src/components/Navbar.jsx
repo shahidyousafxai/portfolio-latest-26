@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useState } from 'react'
 import { socials } from '../data/socials'
 import Logo from './Logo'
+import ThemeToggle from './ThemeToggle'
 
 const links = [
   { label: 'Skills', href: '#skills' },
@@ -84,7 +85,10 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <MenuToggle isOpen={isOpen} onClick={() => setIsOpen((open) => !open)} />
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <MenuToggle isOpen={isOpen} onClick={() => setIsOpen((open) => !open)} />
+          </div>
         </nav>
       </motion.header>
 

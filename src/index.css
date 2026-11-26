@@ -13,6 +13,8 @@
   --color-accent: #10b981;
   --color-accent-soft: #34d399;
   --color-accent-bg: rgba(16, 185, 129, 0.12);
+  --color-warn: #febc2e;
+  --color-dots: rgba(134, 239, 172, 0.14);
 
   --animate-marquee: marquee 40s linear infinite;
   --animate-marquee-reverse: marquee 40s linear infinite reverse;
@@ -25,6 +27,42 @@
       transform: translateX(-100%);
     }
   }
+}
+
+/* Dark is the default (values above). Light overrides the same tokens, so every
+   utility like bg-surface or text-accent-soft switches automatically. The
+   data-theme attribute is set by the inline script in index.html before paint. */
+:root {
+  color-scheme: dark;
+  --page-glow: linear-gradient(transparent, transparent);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  /* Soft mint rather than white: easier on the eyes, still clearly "light". */
+  --color-bg: #e4f1e9;
+  --color-surface: #f1f8f3;
+  --color-border: #c2d9ca;
+  --color-text: #25382d;
+  --color-text-muted: #4c6457;
+  --color-heading: #0a1f13;
+  --color-accent: #065f46;
+  --color-accent-soft: #047857;
+  --color-accent-bg: rgba(5, 150, 105, 0.13);
+  --color-warn: #a14a07;
+  --color-dots: rgba(4, 120, 87, 0.17);
+  --page-glow:
+    radial-gradient(1100px 620px at 0% -8%, rgba(16, 185, 129, 0.16), transparent 60%),
+    radial-gradient(900px 560px at 100% 4%, rgba(52, 211, 153, 0.12), transparent 60%);
+}
+
+/* Theme switch uses the View Transitions API (see useTheme.js): the new theme's
+   snapshot is revealed with a growing circle, so turn off the default
+   cross-fade and keep the old snapshot static underneath. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -41,8 +79,12 @@ html {
 body {
   margin: 0;
   background-color: var(--color-bg);
-  background-image: radial-gradient(circle, rgba(134, 239, 172, 0.14) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-image:
+    radial-gradient(circle, var(--color-dots) 1px, transparent 1px),
+    var(--page-glow);
+  background-size:
+    28px 28px,
+    100% 100%;
   background-attachment: fixed;
   color: var(--color-text);
   font-family: var(--font-sans);
