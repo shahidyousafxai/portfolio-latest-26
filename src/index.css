@@ -15,19 +15,10 @@
   --color-accent-bg: rgba(16, 185, 129, 0.12);
   --color-warn: #febc2e;
   --color-dots: rgba(134, 239, 172, 0.14);
-
-  --animate-marquee: marquee 40s linear infinite;
-  --animate-marquee-reverse: marquee 40s linear infinite reverse;
-
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-100%);
-    }
-  }
 }
+
+/* Pinned project cards need room: wide enough for two columns, tall enough for a whole card. */
+@custom-variant stackable (@media (min-width: 1024px) and (min-height: 720px));
 
 /* Dark is the default (values above). Light overrides the same tokens, so every
    utility like bg-surface or text-accent-soft switches automatically. The
@@ -65,15 +56,19 @@
   mix-blend-mode: normal;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .animate-marquee-reverse {
-    animation: none;
-  }
-}
-
 html {
   scroll-behavior: smooth;
+}
+
+/* Lenis does the smoothing while it runs; the browser's own would fight it. */
+html.lenis {
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -95,11 +90,4 @@ body {
 ::selection {
   background: var(--color-accent);
   color: white;
-}
-
-.text-gradient {
-  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-soft));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }

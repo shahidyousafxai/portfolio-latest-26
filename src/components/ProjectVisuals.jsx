@@ -1,4 +1,4 @@
-import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { motion, useInView, useReducedMotion } from 'motion/react'
 import {
   BadgeCheck,
   Boxes,
@@ -58,7 +58,7 @@ function AnalyticsVisual() {
 
   return (
     <div ref={ref}>
-      <Panel className="flex h-44 gap-4 sm:h-52">
+      <Panel className="flex h-44 gap-4 sm:h-52 lg:h-72 lg:p-6">
         <div className="flex flex-1 flex-col">
           <div className="flex items-center justify-between font-mono text-[11px] text-text-muted">
             <span>events / day</span>
@@ -110,7 +110,7 @@ function AnalyticsVisual() {
 /* Rylyf: one API feeding two apps */
 function Connector({ live, delay }) {
   return (
-    <div className="relative mx-auto h-8 w-px bg-border">
+    <div className="relative mx-auto h-8 w-px bg-border lg:h-20">
       {live && (
         <motion.span
           className="absolute -left-0.75 h-1.75 w-1.75 rounded-full bg-accent-soft shadow-[0_0_10px_2px_rgba(52,211,153,0.6)]"
@@ -128,7 +128,7 @@ function OneApiVisual() {
 
   return (
     <div ref={ref}>
-      <Panel className="h-44">
+      <Panel className="flex h-44 flex-col justify-center lg:h-72 lg:p-7">
         <div className="grid grid-cols-2 gap-3">
           <div className={`${node} border-border bg-surface text-heading`}>
             <Smartphone size={14} className="text-accent-soft" /> Customer app
@@ -161,7 +161,7 @@ function PipelineVisual() {
 
   return (
     <div ref={ref}>
-      <Panel className="flex h-44 flex-col justify-between">
+      <Panel className="flex h-44 flex-col justify-between lg:h-72 lg:p-7">
         <div className="flex items-center justify-between font-mono text-[11px] text-text-muted">
           <span>order #4821</span>
           <span className="flex items-center gap-1 text-accent-soft">
@@ -207,7 +207,7 @@ function LockersVisual() {
 
   return (
     <div ref={ref}>
-      <Panel className="flex h-44 flex-col justify-between">
+      <Panel className="flex h-44 flex-col justify-between lg:h-72 lg:p-7">
         <div className="grid grid-cols-3 gap-2">
           {UNITS.map((unit, i) => {
             const isOpen = i === open
@@ -252,7 +252,7 @@ function DealsVisual() {
 
   return (
     <div ref={ref}>
-      <Panel className="flex h-44 flex-col justify-between">
+      <Panel className="flex h-44 flex-col justify-between lg:h-72 lg:p-7">
         <div className="flex items-center justify-between">
           <span className="rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs text-heading">Buyer</span>
           <span className="relative flex flex-1 items-center justify-center">

@@ -1,28 +1,24 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { Check } from 'lucide-react'
+import { useRef } from 'react'
 import ProjectVisual from '../components/ProjectVisuals'
 import SectionHeading from '../components/SectionHeading'
 import SpotlightCard from '../components/SpotlightCard'
 import { projects } from '../data/projects'
 import { stagger } from '../lib/animations'
 
-function ProjectCard({ project, index }) {
+function ProjectCard({ project }) {
   const { title, category, role, visual, featured, stat, summary, highlights, tech } = project
 
   return (
-    <SpotlightCard as="article" className={`flex flex-col ${featured ? 'md:col-span-2' : ''}`}>
-      <div className={`flex h-full flex-col gap-6 ${featured ? 'lg:grid lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-8' : ''}`}>
-        <div className={featured ? 'lg:order-2' : ''}>
+    <SpotlightCard as="article" className="bg-surface! sm:p-8! lg:p-10!">
+      <div className="flex h-full flex-col gap-8 lg:grid lg:min-h-96 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-12">
+        <div className="lg:order-2">
           <ProjectVisual type={visual} />
         </div>
 
         <div className="flex flex-1 flex-col">
-          <div className="flex items-center justify-between gap-3">
-            <span className="font-mono text-xs text-text-muted">{String(index + 1).padStart(2, '0')}</span>
-            <span className="rounded-full border border-border px-2.5 py-0.5 text-[11px] text-text-muted">{role}</span>
-          </div>
-
-          <h3 className={`mt-2 font-semibold text-heading ${featured ? 'text-3xl' : 'text-xl'}`}>
+          <h3 className="text-3xl font-semibold tracking-tight text-heading sm:text-4xl">
             {title}
             {featured && (
               <span className="ml-3 align-middle rounded-full bg-accent-bg px-2 py-0.5 font-mono text-[11px] font-medium text-accent-soft">
@@ -30,18 +26,19 @@ function ProjectCard({ project, index }) {
               </span>
             )}
           </h3>
-          <p className="mt-1 text-sm text-accent-soft">{category}</p>
+          <p className="mt-2 text-sm text-accent-soft">{category}</p>
+          <p className="mt-0.5 text-sm text-text-muted">{role}</p>
 
           {stat && (
             <p className="mt-4 flex items-baseline gap-2">
-              <span className={`font-mono font-semibold text-heading ${featured ? 'text-4xl' : 'text-2xl'}`}>
+              <span className="text-3xl font-semibold tracking-tight text-heading">
                 {stat.value}
               </span>
               <span className="text-sm text-text-muted">{stat.label}</span>
             </p>
           )}
 
-          <p className="mt-4 text-sm leading-relaxed text-text-muted">{summary}</p>
+          <p className="mt-4 max-w-prose text-base leading-relaxed text-text-muted">{summary}</p>
 
           {highlights && (
             <ul className="mt-4 space-y-2">
@@ -54,7 +51,7 @@ function ProjectCard({ project, index }) {
             </ul>
           )}
 
-          <ul className="mt-auto flex flex-wrap gap-2 pt-6">
+          <ul className="flex flex-wrap gap-2 pt-6">
             {tech.map((t) => (
               <li key={t} className="rounded-full bg-accent-bg px-3 py-1 font-mono text-xs text-accent-soft">
                 {t}
@@ -67,21 +64,49 @@ function ProjectCard({ project, index }) {
   )
 }
 
-export default function Projects() {
+/**
+ * On large screens each card pins under the navbar and the next one slides over
+ * it, while the covered card shrinks back. Elsewhere it is a plain list.
+ */
+function StackedCard({ project, index, total, progress }) {
+  const reduceMotion = useReducedMotion()
+  const behind = total - 1 - index
+  const scale = useTransform(progress, [index / total, 1], [1, reduceMotion ? 1 : 1 - behind * 0.03])
+
   return (
-    <section id="projects" className="mx-auto max-w-6xl px-6 py-28">
-      <SectionHeading eyebrow="Work" title="Selected projects" index="03" />
+    <div className="stackable:sticky" style={{ top: `${6 + index * 0.9}rem` }}>
       <motion.div
+        style={{ scale }}
+        className="origin-top"
         variants={stagger}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, amount: 0.1 }}
-        className="grid gap-5 md:grid-cols-2 lg:grid-cols-3"
+        viewport={{ once: true, amount: 0.15 }}
       >
-        {projects.map((project, i) => (
-          <ProjectCard key={project.title} project={project} index={i} />
-        ))}
+        <ProjectCard project={project} />
       </motion.div>
+    </div>
+  )
+}
+
+export default function Projects() {
+  const ref = useRef(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+
+  return (
+    <section id="projects" className="mx-auto max-w-6xl px-6 py-28">
+      <SectionHeading title="Selected projects" />
+      <div ref={ref} className="space-y-6 stackable:space-y-24">
+        {projects.map((project, i) => (
+          <StackedCard
+            key={project.title}
+            project={project}
+            index={i}
+            total={projects.length}
+            progress={scrollYProgress}
+          />
+        ))}
+      </div>
     </section>
   )
 }

@@ -1,6 +1,7 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import { socials } from '../data/socials'
+import { useActiveSection } from '../lib/useActiveSection'
 import Logo from './Logo'
 import ThemeToggle from './ThemeToggle'
 
@@ -11,6 +12,8 @@ const links = [
   { label: 'Education', href: '#education' },
   { label: 'Contact', href: '#contact' },
 ]
+
+const hrefs = links.map((link) => link.href)
 
 function MenuToggle({ isOpen, onClick }) {
   return (
@@ -42,6 +45,8 @@ function MenuToggle({ isOpen, onClick }) {
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [hovered, setHovered] = useState(null)
+  const active = useActiveSection(hrefs)
+  const highlighted = hovered ?? active
 
   return (
     <>
@@ -59,7 +64,7 @@ export default function Navbar() {
           >
             {links.map((link, index) => (
               <li key={link.href} className="relative">
-                {hovered === link.href && (
+                {highlighted === link.href && (
                   <motion.span
                     layoutId="nav-hover-pill"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
@@ -68,14 +73,15 @@ export default function Navbar() {
                 )}
                 <a
                   href={link.href}
+                  aria-current={active === link.href ? 'location' : undefined}
                   onMouseEnter={() => setHovered(link.href)}
                   className={`relative z-10 flex items-center gap-1.5 rounded-full px-4 py-2 transition-colors ${
-                    hovered === link.href ? 'text-heading' : ''
+                    highlighted === link.href ? 'text-heading' : ''
                   }`}
                 >
                   <span
                     className={`text-xs text-accent-soft transition-opacity duration-200 ${
-                      hovered === link.href ? 'opacity-100' : 'opacity-0'
+                      highlighted === link.href ? 'opacity-100' : 'opacity-0'
                     }`}
                   >
                     {String(index + 1).padStart(2, '0')}

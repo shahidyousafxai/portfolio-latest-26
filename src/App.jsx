@@ -1,3 +1,4 @@
+import { MotionConfig } from 'motion/react'
 import FloatingWhatsApp from './components/FloatingWhatsApp'
 import Footer from './components/Footer'
 import Navbar from './components/Navbar'
@@ -14,20 +15,22 @@ function App() {
   useLenis()
 
   return (
-    <div className="text-text">
-      <ScrollProgress />
-      <Navbar />
-      <main>
-        <Hero />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Education />
-        <Contact />
-      </main>
-      <Footer />
-      <FloatingWhatsApp />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="text-text">
+        <ScrollProgress />
+        <Navbar />
+        <main>
+          <Hero />
+          <Skills />
+          <Experience />
+          <Projects />
+          <Education />
+          <Contact />
+        </main>
+        <Footer />
+        <FloatingWhatsApp />
+      </div>
+    </MotionConfig>
   )
 }
 

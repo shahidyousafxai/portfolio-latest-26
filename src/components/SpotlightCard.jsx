@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { fadeUp } from '../lib/animations'
 
 /** Card with a soft green glow that follows the cursor. Animates in with the parent's stagger. */

@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import {
   AppWindow,
   ArrowUpRight,
@@ -13,8 +13,7 @@ import {
   Sun,
   Terminal,
 } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import SectionHeading from '../components/SectionHeading'
+import { useEffect, useRef, useState } from 'react'
 import SpotlightCard from '../components/SpotlightCard'
 import { socials } from '../data/socials'
 import { fadeUp, stagger } from '../lib/animations'
@@ -118,7 +117,7 @@ function EmailCard() {
           onClick={() => setMenuOpen((o) => !o)}
           aria-expanded={menuOpen}
           aria-controls="email-options"
-          className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white transition-transform hover:scale-105"
+          className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-bg transition-transform active:scale-95"
         >
           <Mail size={16} /> Send an email
           <ChevronDown size={16} className={`transition-transform duration-200 ${menuOpen ? 'rotate-180' : ''}`} />
@@ -288,49 +287,64 @@ function LocalTimeCard() {
   )
 }
 
+const PITCH = 'Need someone who can ship the API, the web app and the mobile app?'
+
+function PitchWord({ children, progress, range }) {
+  const opacity = useTransform(progress, range, [0.18, 1])
+  return <motion.span style={{ opacity }}>{children}</motion.span>
+}
+
+/** Closing line that fills in word by word as it scrolls up the screen. */
+function Pitch() {
+  const ref = useRef(null)
+  const reduceMotion = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'end 45%'] })
+  const words = PITCH.split(' ')
+
+  return (
+    <h2
+      ref={ref}
+      className="max-w-5xl text-4xl font-semibold leading-[1.1] tracking-tight text-heading sm:text-6xl lg:text-7xl"
+    >
+      {reduceMotion
+        ? PITCH
+        : words.map((word, i) => (
+            <PitchWord key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
+              {word}{' '}
+            </PitchWord>
+          ))}
+    </h2>
+  )
+}
+
 export default function Contact() {
   return (
     <section id="contact" className="mx-auto max-w-6xl px-6 py-28">
-      <SectionHeading eyebrow="Contact" title="Let's work together" index="05" />
+      <Pitch />
+      <p className="mb-16 mt-8 max-w-xl text-lg text-text-muted">
+        I'm looking for Senior Full-Stack (MERN) and React Native roles, and I can join immediately.
+      </p>
 
       <motion.div
         variants={stagger}
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.15 }}
+        className="grid gap-5 lg:grid-cols-5"
       >
-        <motion.div variants={fadeUp} className="mb-10 max-w-2xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent-bg px-3 py-1 text-xs font-medium text-accent-soft">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-soft opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-soft" />
-            </span>
-            Immediate joiner — open to full-time &amp; remote roles
-          </span>
-          <p className="mt-5 text-2xl font-semibold leading-snug text-heading sm:text-3xl">
-            Need someone who can ship the <span className="text-gradient">API, the web app and the mobile app</span>?
-          </p>
-          <p className="mt-3 text-text-muted">
-            I'm looking for Senior Full-Stack (MERN) and React Native roles. Reach out through whichever channel suits
-            you.
-          </p>
+        <motion.div variants={stagger} className="flex flex-col gap-5 lg:col-span-3">
+          <EmailCard />
+          <motion.div variants={stagger} className="grid gap-3 sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2">
+            {channels.map((c) => (
+              <ChannelTile key={c.label} channel={c} />
+            ))}
+          </motion.div>
         </motion.div>
 
-        <div className="grid gap-5 lg:grid-cols-5">
-          <motion.div variants={stagger} className="flex flex-col gap-5 lg:col-span-3">
-            <EmailCard />
-            <motion.div variants={stagger} className="grid gap-3 sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2">
-              {channels.map((c) => (
-                <ChannelTile key={c.label} channel={c} />
-              ))}
-            </motion.div>
-          </motion.div>
-
-          <motion.div variants={stagger} className="flex flex-col gap-5 lg:col-span-2">
-            <StatusCard />
-            <LocalTimeCard />
-          </motion.div>
-        </div>
+        <motion.div variants={stagger} className="flex flex-col gap-5 lg:col-span-2">
+          <StatusCard />
+          <LocalTimeCard />
+        </motion.div>
       </motion.div>
     </section>
   )

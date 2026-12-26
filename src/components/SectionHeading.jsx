@@ -1,49 +1,41 @@
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 
-export default function SectionHeading({ eyebrow, title, index }) {
+const EASE = [0.16, 1, 0.3, 1]
+
+/** Section title whose words rise into place. `children` is an optional intro line. */
+export default function SectionHeading({ title, children }) {
   return (
-    <div className="mb-16 flex items-end justify-between gap-6 border-b border-border pb-6">
-      <div>
-        <motion.div
-          initial={{ opacity: 0, x: -12 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.8 }}
-          transition={{ duration: 0.5 }}
-          className="mb-3 flex items-center gap-3"
+    <motion.div
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.6 }}
+      variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07 } } }}
+      className="mb-14"
+    >
+      <h2 className="text-4xl font-semibold leading-[1.1] tracking-tight text-heading sm:text-6xl">
+        <span className="sr-only">{title}</span>
+        <span aria-hidden="true">
+          {title.split(' ').map((word, i) => (
+            // The padding keeps descenders (g, y) inside the clipping box.
+            <span key={i} className="mr-[0.24em] -mb-[0.16em] inline-block overflow-hidden pb-[0.16em] align-top">
+              <motion.span
+                variants={{ hidden: { y: '120%' }, show: { y: '0%', transition: { duration: 0.8, ease: EASE } } }}
+                className="inline-block"
+              >
+                {word}
+              </motion.span>
+            </span>
+          ))}
+        </span>
+      </h2>
+      {children && (
+        <motion.p
+          variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } } }}
+          className="mt-4 max-w-xl text-lg text-text-muted"
         >
-          <span className="h-px w-8 bg-accent-soft" />
-          {eyebrow && (
-            <p className="font-mono text-sm uppercase tracking-widest text-accent-soft">{eyebrow}</p>
-          )}
-        </motion.div>
-        {/* Watch the clipping wrapper, not the h2: the h2 starts translated out of
-            this overflow-hidden box, so it never counts as "in view" on its own. */}
-        <motion.div
-          className="overflow-hidden"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.6 }}
-        >
-          <motion.h2
-            variants={{ hidden: { y: '110%' }, show: { y: '0%' } }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="text-3xl font-semibold text-heading sm:text-4xl"
-          >
-            {title}
-          </motion.h2>
-        </motion.div>
-      </div>
-      {index && (
-        <motion.span
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, amount: 0.8 }}
-          transition={{ delay: 0.3, duration: 0.5 }}
-          className="hidden select-none font-mono text-6xl font-bold text-border sm:block"
-        >
-          {index}
-        </motion.span>
+          {children}
+        </motion.p>
       )}
-    </div>
+    </motion.div>
   )
 }
