@@ -83,7 +83,7 @@ function Response({ id }) {
       <div>
         <p className="text-lg font-semibold text-heading">Ready to join now</p>
         <p className="mt-1 flex items-center gap-1.5 text-sm text-text-muted">
-          <Check size={14} className="text-accent-soft" /> Full-time and remote
+          <Check size={14} className="text-accent-soft" /> Lahore, Islamabad or remote
         </p>
       </div>
       <a

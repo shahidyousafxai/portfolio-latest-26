@@ -210,7 +210,7 @@ function StatusCard() {
     ['joining', '"immediately"', 'str'],
     ['roles', '["Senior Full-Stack (MERN)", "React Native"]', 'str'],
     ['openTo', '["full-time", "remote"]', 'str'],
-    ['location', '"Lahore, Pakistan"', 'str'],
+    ['cities', '["Lahore", "Islamabad"]', 'str'],
   ]
 
   return (
@@ -322,7 +322,8 @@ export default function Contact() {
     <section id="contact" className="mx-auto max-w-6xl px-6 py-28">
       <Pitch />
       <p className="mb-16 mt-8 max-w-xl text-lg text-text-muted">
-        I'm looking for Senior Full-Stack (MERN) and React Native roles, and I can join immediately.
+        I'm looking for Senior Full-Stack (MERN) and React Native roles in Lahore, Islamabad or
+        remote, and I can join immediately.
       </p>
 
       <motion.div

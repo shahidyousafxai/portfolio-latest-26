@@ -26,7 +26,7 @@ export const requests = [
     path: '/shahid/availability',
     doc: [
       ['joining', '"immediate"'],
-      ['fullTime', 'true'],
+      ['cities', '["Lahore", "Islamabad"]'],
       ['remote', 'true'],
     ],
   },

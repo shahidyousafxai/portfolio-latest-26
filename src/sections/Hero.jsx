@@ -120,7 +120,7 @@ export default function Hero() {
                   <span className="absolute inline-flex h-full w-full rounded-full bg-accent-soft opacity-75 motion-safe:animate-ping" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-soft" />
                 </span>
-                Immediate joiner, full-time or remote
+                Immediate joiner in Lahore, Islamabad or remote
               </p>
               <div className="flex items-center gap-5">
                 {heroSocials.map(({ icon: Icon, href, label }) => {
