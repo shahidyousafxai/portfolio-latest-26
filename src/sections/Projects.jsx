@@ -8,13 +8,24 @@ import { projects } from '../data/projects'
 import { stagger } from '../lib/animations'
 
 function ProjectCard({ project }) {
-  const { title, category, role, visual, featured, stat, summary, highlights, tech } = project
+  const { title, category, role, visual, image, featured, stat, summary, highlights, tech } = project
 
   return (
     <SpotlightCard as="article" className="bg-surface! sm:p-8! lg:p-10!">
       <div className="flex h-full flex-col gap-8 lg:grid lg:min-h-96 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-12">
         <div className="lg:order-2">
-          <ProjectVisual type={visual} />
+          {image ? (
+            <div className="overflow-hidden rounded-xl border border-border">
+              <img
+                {...image}
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-full transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
+              />
+            </div>
+          ) : (
+            <ProjectVisual type={visual} />
+          )}
         </div>
 
         <div className="flex flex-1 flex-col">
