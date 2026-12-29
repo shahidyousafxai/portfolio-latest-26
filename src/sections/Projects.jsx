@@ -1,6 +1,6 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { Check } from 'lucide-react'
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import ProjectVisual from '../components/ProjectVisuals'
 import SectionHeading from '../components/SectionHeading'
 import SpotlightCard from '../components/SpotlightCard'
@@ -76,8 +76,9 @@ function ProjectCard({ project }) {
 }
 
 /**
- * On large screens each card pins under the navbar and the next one slides over
- * it, while the covered card shrinks back. Elsewhere it is a plain list.
+ * Each card pins under the navbar and the next one slides over it, while the covered card
+ * shrinks back. A card taller than the screen pins once its last line is visible, so it can
+ * always be read to the end.
  */
 function StackedCard({ project, index, total, progress }) {
   const reduceMotion = useReducedMotion()
@@ -85,7 +86,10 @@ function StackedCard({ project, index, total, progress }) {
   const scale = useTransform(progress, [index / total, 1], [1, reduceMotion ? 1 : 1 - behind * 0.03])
 
   return (
-    <div className="stackable:sticky" style={{ top: `${6 + index * 0.9}rem` }}>
+    <div
+      className="sticky"
+      style={{ top: `min(${5.5 + index * 0.9}rem, calc(100svh - var(--card-height, 0px) - 1rem))` }}
+    >
       <motion.div
         style={{ scale }}
         className="origin-top"
@@ -100,14 +104,50 @@ function StackedCard({ project, index, total, progress }) {
   )
 }
 
+/**
+ * Keeps --card-height up to date, and fades a covered card out when the next one is too
+ * short to hide it; otherwise its last lines would stick out underneath.
+ */
+function useCardStack(ref) {
+  useEffect(() => {
+    const cards = [...ref.current.children]
+
+    const fade = () => {
+      const boxes = cards.map((card) => card.getBoundingClientRect())
+      cards.forEach((card, i) => {
+        const box = boxes[i]
+        const next = boxes[i + 1]
+        if (!next) return
+        const hidden = next.height >= box.height - 8 && box.top >= 0
+        const covered = (box.bottom - next.top) / box.height
+        card.style.opacity = hidden ? 1 : Math.min(1, Math.max(0, (0.8 - covered) / 0.35))
+      })
+    }
+
+    const measure = () => {
+      cards.forEach((card) => card.style.setProperty('--card-height', `${card.offsetHeight}px`))
+      fade()
+    }
+
+    const sizes = new ResizeObserver(measure)
+    cards.forEach((card) => sizes.observe(card))
+    window.addEventListener('scroll', fade, { passive: true })
+    return () => {
+      sizes.disconnect()
+      window.removeEventListener('scroll', fade)
+    }
+  }, [ref])
+}
+
 export default function Projects() {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  useCardStack(ref)
 
   return (
     <section id="projects" className="mx-auto max-w-6xl px-6 py-28">
       <SectionHeading title="Selected projects" />
-      <div ref={ref} className="space-y-6 stackable:space-y-24">
+      <div ref={ref} className="space-y-16 lg:space-y-24">
         {projects.map((project, i) => (
           <StackedCard
             key={project.title}

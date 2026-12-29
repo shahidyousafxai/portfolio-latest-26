@@ -29,9 +29,6 @@
   --color-dots: rgba(240, 147, 111, 0.16);
 }
 
-/* Pinned project cards need room: wide enough for two columns, tall enough for a whole card. */
-@custom-variant stackable (@media (min-width: 1024px) and (min-height: 720px));
-
 /* The values above are the dark theme. Light, the default for visitors, overrides the same tokens, so every
    utility like bg-surface or text-accent-soft switches automatically. The
    data-theme attribute is set by the inline script in index.html before paint. */
