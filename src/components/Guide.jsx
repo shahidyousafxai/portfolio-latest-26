@@ -6,7 +6,8 @@ import Robot from './Robot'
 
 const EASE = [0.16, 1, 0.3, 1]
 const THINK_MS = 550
-const HINT_KEY = 'guide-hint-seen'
+const WELCOME_MS = 1800
+const WELCOME_KEY = 'guide-welcomed'
 
 function Message({ message, onLink }) {
   const mine = message.from === 'visitor'
@@ -56,15 +57,16 @@ function Thinking() {
   )
 }
 
-function Panel({ messages, thinking, onAsk, onLink, onClose }) {
+function Panel({ messages, thinking, takeFocus, onAsk, onLink, onClose }) {
   const [draft, setDraft] = useState('')
   const input = useRef(null)
   const log = useRef(null)
 
-  // Ready to type straight away, except on touch, where the keyboard would cover the page.
+  // Ready to type straight away, except when it opened by itself (the visitor may be using the
+  // keyboard to scroll) and on touch, where the keyboard would cover the page.
   useEffect(() => {
-    if (window.matchMedia('(pointer: fine)').matches) input.current.focus()
-  }, [])
+    if (takeFocus && window.matchMedia('(pointer: fine)').matches) input.current.focus()
+  }, [takeFocus])
 
   useEffect(() => {
     log.current.scrollTop = log.current.scrollHeight
@@ -86,7 +88,7 @@ function Panel({ messages, thinking, onAsk, onLink, onClose }) {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 12, scale: 0.96, transition: { duration: 0.15 } }}
       transition={{ duration: 0.35, ease: EASE }}
-      className="fixed inset-x-4 bottom-20 z-50 flex h-[min(27rem,62svh)] origin-bottom-right flex-col overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)] sm:left-auto sm:right-6 sm:h-[min(30rem,calc(100svh-11rem))] sm:w-88"
+      className="fixed inset-x-4 bottom-20 z-50 flex max-h-[min(27rem,62svh)] origin-bottom-right flex-col overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)] sm:left-auto sm:right-6 sm:max-h-[min(30rem,calc(100svh-11rem))] sm:w-88"
     >
       <div className="flex items-center gap-3 border-b border-border px-4 py-3">
         <Robot size={32} busy={thinking} />
@@ -169,28 +171,26 @@ function Panel({ messages, thinking, onAsk, onLink, onClose }) {
 export default function Guide() {
   const reduceMotion = useReducedMotion()
   const [open, setOpen] = useState(false)
-  const [hint, setHint] = useState(false)
+  const [welcoming, setWelcoming] = useState(false)
   const [thinking, setThinking] = useState(false)
   const [messages, setMessages] = useState([{ id: 0, from: 'guide', ...GREETING }])
   const button = useRef(null)
   const timer = useRef(null)
+  const welcome = useRef(null)
 
-  // One hello per visit, then it stays quiet.
+  // Opens by itself once per visit to say hello, unless the visitor got to the robot first.
   useEffect(() => {
     try {
-      if (sessionStorage.getItem(HINT_KEY)) return
+      if (sessionStorage.getItem(WELCOME_KEY)) return
     } catch {
       return
     }
-    const show = setTimeout(() => {
-      setHint(true)
-      sessionStorage.setItem(HINT_KEY, '1')
-    }, 5000)
-    const hide = setTimeout(() => setHint(false), 12000)
-    return () => {
-      clearTimeout(show)
-      clearTimeout(hide)
-    }
+    welcome.current = setTimeout(() => {
+      sessionStorage.setItem(WELCOME_KEY, '1')
+      setWelcoming(true)
+      setOpen(true)
+    }, WELCOME_MS)
+    return () => clearTimeout(welcome.current)
   }, [])
 
   useEffect(() => () => clearTimeout(timer.current), [])
@@ -201,6 +201,13 @@ export default function Guide() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
+
+  function toggle() {
+    clearTimeout(welcome.current)
+    if (open) return close()
+    setWelcoming(false)
+    setOpen(true)
+  }
 
   function close() {
     setOpen(false)
@@ -239,28 +246,22 @@ export default function Guide() {
   return (
     <>
       <AnimatePresence>
-        {open && <Panel messages={messages} thinking={thinking} onAsk={handleAsk} onLink={handleLink} onClose={close} />}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {hint && !open && (
-          <motion.p
-            aria-hidden="true"
-            initial={{ opacity: 0, y: 8, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.15 } }}
-            transition={{ type: 'spring', duration: 0.5, bounce: 0.3 }}
-            className="pointer-events-none fixed bottom-20 right-6 z-50 origin-bottom-right rounded-2xl rounded-br-md border border-border bg-surface px-3.5 py-2 text-heading shadow-lg"
-          >
-            Hi! Ask me about Shahid.
-          </motion.p>
+        {open && (
+          <Panel
+            messages={messages}
+            thinking={thinking}
+            takeFocus={!welcoming}
+            onAsk={handleAsk}
+            onLink={handleLink}
+            onClose={close}
+          />
         )}
       </AnimatePresence>
 
       <motion.button
         ref={button}
         type="button"
-        onClick={() => (open ? close() : setOpen(true))}
+        onClick={toggle}
         aria-expanded={open}
         aria-controls="guide"
         aria-label={open ? 'Close guide' : `Ask ${GUIDE_NAME}, the portfolio guide`}

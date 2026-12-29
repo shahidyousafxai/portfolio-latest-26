@@ -11,7 +11,7 @@ import { proofFor } from './proof'
  * PERSONAL holds what Shahid answered himself. For anything else, the guide says it doesn't know.
  */
 
-export const GUIDE_NAME = 'Sathi'
+export const GUIDE_NAME = 'Pixel'
 
 const social = (label) => socials.find((s) => s.label === label)
 const list = (items) => new Intl.ListFormat('en', { type: 'conjunction' }).format(items)
@@ -244,7 +244,7 @@ const PERSONAL = [
 
 // Checked from top to bottom; the first match answers. Narrow topics sit above broad ones.
 const TOPICS = [
-  [/\b(who|what) are you\b|\byour name\b|\bare you (an? )?(bot|robot|human|real|ai|person)\b|\bsathi\b/, () => ({
+  [/\b(who|what) are you\b|\byour name\b|\bare you (an? )?(bot|robot|human|real|ai|person)\b|\b(who|what)('s| is) pixel\b|^\W*pixel\W*$/, () => ({
     text: `I'm ${GUIDE_NAME}, a small guide for this portfolio. I'm not an AI: my answers come from this site and from Shahid himself.`,
   })],
   [/^\W*(hi|hello|hey|salam|salaam|aoa|assalam\S*)\b(\W+\w+){0,2}\W*$/, () => ({ text: "Hello! What would you like to know about Shahid?" })],
@@ -321,7 +321,7 @@ const TOPICS = [
   [/\b(who is|about|mern|full[\s-]?stack|developer|what does|what do|speciali\w*|introduc\w*|summary|background|shahid)\b/, intro],
 ]
 
-export const GREETING = { text: `Hi, I'm ${GUIDE_NAME}. Ask me anything about Shahid's work, or pick a question.` }
+export const GREETING = { text: `Hi, I'm ${GUIDE_NAME}. Want to know if Shahid fits your role? Ask me about his experience, projects or notice period, or tap a question below.` }
 
 export const SHORTCUTS = ['Is Shahid available?', 'Best project', 'Main skills', 'Resume', 'Give me a tour']
 
