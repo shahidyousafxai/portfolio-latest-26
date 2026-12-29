@@ -1,6 +1,7 @@
 import { MotionConfig } from 'motion/react'
 import FloatingWhatsApp from './components/FloatingWhatsApp'
 import Footer from './components/Footer'
+import Guide from './components/Guide'
 import Navbar from './components/Navbar'
 import ScrollProgress from './components/ScrollProgress'
 import { useLenis } from './lib/useLenis'
@@ -29,6 +30,7 @@ function App() {
         </main>
         <Footer />
         <FloatingWhatsApp />
+        <Guide />
       </div>
     </MotionConfig>
   )
