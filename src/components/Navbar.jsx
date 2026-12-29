@@ -21,7 +21,7 @@ function MenuToggle({ isOpen, onClick }) {
       type="button"
       aria-label="Toggle menu"
       onClick={onClick}
-      className="relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
+      className="relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
     >
       <motion.span
         animate={{ rotate: isOpen ? 45 : 0, y: isOpen ? 7 : 0 }}
@@ -60,7 +60,7 @@ export default function Navbar() {
           <Logo />
           <ul
             onMouseLeave={() => setHovered(null)}
-            className="hidden items-center gap-1 font-mono text-sm text-text-muted md:flex"
+            className="hidden items-center gap-1 font-mono text-sm text-text-muted lg:flex"
           >
             {links.map((link, index) => (
               <li key={link.href} className="relative">
@@ -80,7 +80,7 @@ export default function Navbar() {
                   }`}
                 >
                   <span
-                    className={`text-xs text-accent-soft transition-opacity duration-200 ${
+                    className={`text-sm text-accent-soft transition-opacity duration-200 ${
                       highlighted === link.href ? 'opacity-100' : 'opacity-0'
                     }`}
                   >
@@ -105,7 +105,7 @@ export default function Navbar() {
             animate={{ clipPath: 'circle(150% at calc(100% - 2.75rem) 2.75rem)' }}
             exit={{ clipPath: 'circle(0% at calc(100% - 2.75rem) 2.75rem)' }}
             transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-bg px-6 pb-10 pt-28 md:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-between bg-bg px-6 pb-10 pt-28 lg:hidden"
           >
             <nav>
               <ul className="flex flex-col gap-1 font-mono">
@@ -120,7 +120,7 @@ export default function Navbar() {
                     <a
                       href={link.href}
                       onClick={() => setIsOpen(false)}
-                      className="group flex items-baseline gap-4 border-b border-border/60 py-4 text-3xl font-semibold text-heading transition-colors hover:text-accent-soft"
+                      className="group flex items-baseline gap-4 border-b border-border/60 py-4 text-md font-semibold text-heading transition-colors hover:text-accent-soft"
                     >
                       <span className="text-sm text-accent-soft">
                         {String(index + 1).padStart(2, '0')}

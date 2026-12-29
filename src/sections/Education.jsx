@@ -16,14 +16,14 @@ function Milestone({ milestone, index, progress }) {
         <motion.span
           aria-hidden="true"
           style={{ opacity: fill, scale: fill }}
-          className="absolute -inset-px flex items-center justify-center rounded-full bg-accent-soft text-bg"
+          className="absolute -inset-px flex items-center justify-center rounded-full bg-accent text-on-accent"
         >
           <Icon size={20} />
         </motion.span>
       </span>
       <div>
         <p className="text-sm text-accent-soft">{date}</p>
-        <p className="mt-1 text-lg font-semibold leading-snug text-heading">{title}</p>
+        <p className="mt-1 text-sm font-semibold leading-snug text-heading">{title}</p>
         <p className="mt-1 text-sm text-text-muted">{note}</p>
       </div>
     </li>
@@ -94,7 +94,7 @@ function Certificates() {
             <Icon size={26} />
             <span className="text-sm">{kind}</span>
           </div>
-          <h3 className="mt-auto pt-8 text-xl font-semibold leading-snug tracking-tight text-heading">{name}</h3>
+          <h3 className="mt-auto pt-8 text-sm font-semibold leading-snug tracking-tight text-heading">{name}</h3>
           <p className="mt-1.5 text-sm text-text-muted">{issuer}</p>
         </motion.li>
       ))}

@@ -39,18 +39,18 @@ function Headline() {
   return (
     <motion.h1
       variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06 } } }}
-      className="text-5xl font-semibold leading-[1.05] tracking-tight text-heading sm:text-6xl"
+      className="text-lg font-semibold leading-[1.05] tracking-tight text-heading"
     >
       <span className="sr-only">{headline.map((w) => w.text).join(' ')}</span>
       <span aria-hidden="true">
         {headline.map(({ text, accent }) => (
-          <span key={text} className="mr-[0.24em] inline-block overflow-hidden pb-[0.14em] -mb-[0.14em] align-top">
+          <span key={text} className="-ml-[0.14em] mr-[0.1em] -mb-[0.24em] inline-block overflow-hidden px-[0.14em] pb-[0.24em] align-top">
             <motion.span
               variants={{
-                hidden: { y: '115%' },
+                hidden: { y: '130%' },
                 show: { y: '0%', transition: { duration: 0.8, ease: EASE } },
               }}
-              className={`inline-block ${accent ? 'text-accent-soft' : ''}`}
+              className={`inline-block ${accent ? 'accent-type' : ''}`}
             >
               {text}
             </motion.span>
@@ -77,12 +77,12 @@ export default function Hero() {
       >
         <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
           <div>
-            <motion.p variants={rise} className="mb-5 text-base text-text sm:text-lg">
+            <motion.p variants={rise} className="mb-5 text-sm text-text">
               Hi, I'm <span className="font-semibold text-heading">Shahid Bahadur</span>, a senior engineer in Lahore,
               Pakistan.
             </motion.p>
             <Headline />
-            <motion.p variants={rise} className="mt-6 max-w-xl text-base leading-relaxed text-text-muted sm:text-lg">
+            <motion.p variants={rise} className="mt-6 max-w-xl text-sm leading-relaxed text-text-muted">
               Senior Full-Stack (MERN) and React Native developer. Nearly 5 years building marketplace, ERP and SaaS
               platforms.
             </motion.p>
@@ -91,7 +91,7 @@ export default function Hero() {
               <Magnetic>
                 <a
                   href="#projects"
-                  className="inline-block rounded-full bg-accent px-6 py-3 text-sm font-semibold text-bg transition-transform active:scale-95"
+                  className="inline-block rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent transition-transform active:scale-95"
                 >
                   View my work
                 </a>
@@ -153,7 +153,7 @@ export default function Hero() {
           {heroStats.map((stat) => (
             <div key={stat.label} className="flex flex-col">
               <dt className="order-2 mt-1 text-sm text-text-muted">{stat.label}</dt>
-              <dd className="text-3xl font-semibold tracking-tight text-heading sm:text-4xl">
+              <dd className="text-md font-semibold tracking-tight text-heading">
                 <AnimatedCounter value={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
               </dd>
             </div>

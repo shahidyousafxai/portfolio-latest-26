@@ -103,10 +103,10 @@ function EmailCard() {
         <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-accent/30 bg-accent-bg text-accent-soft transition-transform duration-300 group-hover:-rotate-6">
           <Mail size={20} />
         </span>
-        <p className="font-mono text-xs uppercase tracking-widest text-text-muted">Best way to reach me</p>
+        <p className="font-mono text-sm uppercase tracking-widest text-text-muted">Best way to reach me</p>
       </div>
 
-      <p className="mt-5 select-all text-xl font-semibold text-heading sm:text-3xl">
+      <p className="mt-5 select-all text-md font-semibold text-heading">
         {EMAIL.split('@')[0]}
         <wbr />@{EMAIL.split('@')[1]}
       </p>
@@ -117,7 +117,7 @@ function EmailCard() {
           onClick={() => setMenuOpen((o) => !o)}
           aria-expanded={menuOpen}
           aria-controls="email-options"
-          className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-bg transition-transform active:scale-95"
+          className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent transition-transform active:scale-95"
         >
           <Mail size={16} /> Send an email
           <ChevronDown size={16} className={`transition-transform duration-200 ${menuOpen ? 'rotate-180' : ''}`} />
@@ -149,7 +149,7 @@ function EmailCard() {
             transition={{ duration: 0.2, ease: 'easeOut' }}
             className="overflow-hidden"
           >
-            <p className="mt-5 font-mono text-xs uppercase tracking-widest text-text-muted">Open a draft in</p>
+            <p className="mt-5 font-mono text-sm uppercase tracking-widest text-text-muted">Open a draft in</p>
             <ul className="mt-3 grid gap-2 sm:grid-cols-3">
               {emailOptions.map(({ label, href, icon: Icon, external }) => (
                 <li key={label}>
@@ -214,12 +214,12 @@ function StatusCard() {
   ]
 
   return (
-    <SpotlightCard className="p-0! font-mono text-[13px]">
+    <SpotlightCard className="p-0! font-mono text-sm">
       <div className="flex items-center gap-2 border-b border-border px-4 py-3">
         <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-        <span className="ml-2 flex items-center gap-1.5 text-xs text-text-muted">
+        <span className="ml-2 flex items-center gap-1.5 text-sm text-text-muted">
           <Terminal size={12} /> status.json
         </span>
       </div>
@@ -274,12 +274,12 @@ function LocalTimeCard() {
   return (
     <SpotlightCard>
       <div className="flex items-center justify-between">
-        <p className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-text-muted">
+        <p className="flex items-center gap-1.5 font-mono text-sm uppercase tracking-widest text-text-muted">
           <Clock size={12} /> Local time · Lahore
         </p>
         <Icon size={18} className={isDay ? 'text-warn' : 'text-accent-soft'} />
       </div>
-      <p className="mt-3 font-mono text-4xl font-semibold text-heading">{time}</p>
+      <p className="mt-3 font-mono text-md font-semibold text-heading">{time}</p>
       <p className="mt-1 text-sm text-text-muted">
         PKT (UTC+5) · <span className="text-text">{diffText}</span>
       </p>
@@ -289,9 +289,9 @@ function LocalTimeCard() {
 
 const PITCH = 'Need someone who can ship the API, the web app and the mobile app?'
 
-function PitchWord({ children, progress, range }) {
+function PitchWord({ children, className, progress, range }) {
   const opacity = useTransform(progress, range, [0.18, 1])
-  return <motion.span style={{ opacity }}>{children}</motion.span>
+  return <motion.span style={{ opacity }} className={className}>{children}</motion.span>
 }
 
 /** Closing line that fills in word by word as it scrolls up the screen. */
@@ -300,16 +300,26 @@ function Pitch() {
   const reduceMotion = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'end 45%'] })
   const words = PITCH.split(' ')
+  const type = (i) => (i >= words.length - 2 ? 'accent-type' : undefined) // "mobile app?"
 
   return (
     <h2
       ref={ref}
-      className="max-w-5xl text-4xl font-semibold leading-[1.1] tracking-tight text-heading sm:text-6xl lg:text-7xl"
+      className="max-w-5xl text-lg font-semibold leading-[1.1] tracking-tight text-heading"
     >
       {reduceMotion
-        ? PITCH
+        ? words.map((word, i) => (
+            <span key={i} className={type(i)}>
+              {word}{' '}
+            </span>
+          ))
         : words.map((word, i) => (
-            <PitchWord key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
+            <PitchWord
+              key={i}
+              className={type(i)}
+              progress={scrollYProgress}
+              range={[i / words.length, (i + 1) / words.length]}
+            >
               {word}{' '}
             </PitchWord>
           ))}
@@ -321,7 +331,7 @@ export default function Contact() {
   return (
     <section id="contact" className="mx-auto max-w-6xl px-6 py-28">
       <Pitch />
-      <p className="mb-16 mt-8 max-w-xl text-lg text-text-muted">
+      <p className="mb-16 mt-8 max-w-xl text-sm text-text-muted">
         I'm looking for Senior Full-Stack (MERN) and React Native roles in Lahore, Islamabad or
         remote, and I can join immediately.
       </p>

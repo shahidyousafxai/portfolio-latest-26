@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 import { fadeUp } from '../lib/animations'
 
-/** Card with a soft green glow that follows the cursor. Animates in with the parent's stagger. */
+/** Card with a soft accent glow that follows the cursor. Animates in with the parent's stagger. */
 export default function SpotlightCard({ as = 'div', className = '', children }) {
   const Component = as === 'article' ? motion.article : motion.div
 
@@ -22,7 +22,7 @@ export default function SpotlightCard({ as = 'div', className = '', children }) 
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           background:
-            'radial-gradient(380px circle at var(--x, 50%) var(--y, 50%), rgba(52, 211, 153, 0.13), transparent 45%)',
+            'radial-gradient(380px circle at var(--x, 50%) var(--y, 50%), rgba(231, 121, 79, 0.13), transparent 45%)',
         }}
       />
       <div className="relative h-full">{children}</div>

@@ -18,10 +18,10 @@ function ProjectCard({ project }) {
         </div>
 
         <div className="flex flex-1 flex-col">
-          <h3 className="text-3xl font-semibold tracking-tight text-heading sm:text-4xl">
+          <h3 className="text-md font-semibold tracking-tight text-heading">
             {title}
             {featured && (
-              <span className="ml-3 align-middle rounded-full bg-accent-bg px-2 py-0.5 font-mono text-[11px] font-medium text-accent-soft">
+              <span className="ml-3 align-middle rounded-full bg-accent-bg px-2 py-0.5 font-mono text-sm font-medium text-accent-soft">
                 Featured
               </span>
             )}
@@ -31,14 +31,14 @@ function ProjectCard({ project }) {
 
           {stat && (
             <p className="mt-4 flex items-baseline gap-2">
-              <span className="text-3xl font-semibold tracking-tight text-heading">
+              <span className="text-md font-semibold tracking-tight text-heading">
                 {stat.value}
               </span>
               <span className="text-sm text-text-muted">{stat.label}</span>
             </p>
           )}
 
-          <p className="mt-4 max-w-prose text-base leading-relaxed text-text-muted">{summary}</p>
+          <p className="mt-4 max-w-prose text-sm leading-relaxed text-text-muted">{summary}</p>
 
           {highlights && (
             <ul className="mt-4 space-y-2">
@@ -53,7 +53,7 @@ function ProjectCard({ project }) {
 
           <ul className="flex flex-wrap gap-2 pt-6">
             {tech.map((t) => (
-              <li key={t} className="rounded-full bg-accent-bg px-3 py-1 font-mono text-xs text-accent-soft">
+              <li key={t} className="rounded-full bg-accent-bg px-3 py-1 font-mono text-sm text-accent-soft">
                 {t}
               </li>
             ))}

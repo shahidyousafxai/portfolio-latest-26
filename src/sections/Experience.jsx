@@ -43,12 +43,12 @@ function Highlight({ icon: Icon, title, text }) {
         initial={false}
         animate={{ scale: lit ? 1 : 0.86, rotate: lit ? 0 : -8 }}
         transition={{ type: 'spring', duration: 0.5, bounce: 0.3 }}
-        className={`flex h-11 w-11 items-center justify-center rounded-xl transition-colors duration-500 ${lit ? 'bg-accent-soft text-bg' : 'bg-accent-bg text-accent-soft'}`}
+        className={`flex h-11 w-11 items-center justify-center rounded-xl transition-colors duration-500 ${lit ? 'bg-accent text-on-accent' : 'bg-accent-bg text-accent-soft'}`}
       >
         <Icon size={20} />
       </motion.span>
       <div>
-        <h4 className="text-xl font-semibold tracking-tight text-heading">{title}</h4>
+        <h4 className="text-sm font-semibold tracking-tight text-heading">{title}</h4>
         <p className="mt-1.5 max-w-prose leading-relaxed text-text">{text}</p>
       </div>
     </li>
@@ -80,7 +80,7 @@ function Promotion({ from, to }) {
           hidden: { opacity: 0, scale: 0.8, y: 8 },
           show: { opacity: 1, scale: 1, y: 0, transition: { type: 'spring', delay: 0.8, duration: 0.6, bounce: 0.4 } },
         }}
-        className="rounded-full bg-accent-soft px-3.5 py-1 text-sm font-semibold text-bg"
+        className="rounded-full bg-accent px-3.5 py-1 text-sm font-semibold text-on-accent"
       >
         Promoted to {to}
       </motion.span>
@@ -106,7 +106,7 @@ function Job({ job }) {
 
       {/* Stays in view while the achievements scroll past */}
       <div className="lg:sticky lg:top-28 lg:self-start">
-        <h3 className="text-2xl font-semibold tracking-tight text-heading sm:text-3xl">{job.company}</h3>
+        <h3 className="text-md font-semibold tracking-tight text-heading">{job.company}</h3>
         <p className="mt-2 text-text">
           {formatMonth(job.start)} to {current ? 'now' : formatMonth(job.end)}
         </p>
@@ -116,7 +116,7 @@ function Job({ job }) {
       </div>
 
       <div className="min-w-0">
-        <p className="text-2xl font-semibold leading-snug tracking-tight text-accent-soft sm:text-3xl">{job.role}</p>
+        <p className="text-md font-semibold leading-snug tracking-tight text-accent-soft">{job.role}</p>
         {job.promotion && <Promotion from={job.promotion[0]} to={job.promotion[1]} />}
 
         {job.metrics && (
@@ -124,7 +124,7 @@ function Job({ job }) {
             {job.metrics.map((m) => (
               <div key={m.label} className="flex flex-col">
                 <dt className="order-2 mt-1 text-sm text-text-muted">{m.label}</dt>
-                <dd className="text-5xl font-semibold tracking-tight text-heading">
+                <dd className="text-md font-semibold tracking-tight text-heading">
                   <AnimatedCounter value={parseInt(m.value, 10)} suffix={m.value.replace(/^\d+/, '')} />
                 </dd>
               </div>

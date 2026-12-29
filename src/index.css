@@ -1,26 +1,38 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, Consolas, monospace;
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, Consolas, monospace;
+  --font-accent: 'Playfair Display Variable', Georgia, serif;
 
-  --color-bg: #07120c;
-  --color-surface: #0e1f16;
-  --color-border: #1f3327;
-  --color-text: #c3d3c9;
-  --color-text-muted: #7d9689;
-  --color-heading: #eef5f0;
-  --color-accent: #10b981;
-  --color-accent-soft: #34d399;
-  --color-accent-bg: rgba(16, 185, 129, 0.12);
+  /* The site uses three text sizes only. Tailwind's own scale is switched off, so
+     classes like text-xs or text-4xl do nothing. */
+  --text-*: initial;
+  --text-sm: 0.8125rem; /* everything else */
+  --text-sm--line-height: 1.5;
+  --text-md: clamp(1.125rem, 5vw, 1.5rem); /* titles and numbers */
+  --text-md--line-height: 1.3;
+  --text-lg: clamp(1.75rem, 9vw, 3.5rem); /* the headline of a section */
+  --text-lg--line-height: 1.1;
+
+  --color-bg: #12100f;
+  --color-surface: #1b1817;
+  --color-border: #322c29;
+  --color-text: #cfc8c4;
+  --color-text-muted: #9a908b;
+  --color-heading: #f6f2f0;
+  --color-accent: #e7794f;
+  --color-on-accent: #17110e; /* text and icons sitting on the accent */
+  --color-accent-soft: #f0936f;
+  --color-accent-bg: rgba(231, 121, 79, 0.14);
   --color-warn: #febc2e;
-  --color-dots: rgba(134, 239, 172, 0.14);
+  --color-dots: rgba(240, 147, 111, 0.16);
 }
 
 /* Pinned project cards need room: wide enough for two columns, tall enough for a whole card. */
 @custom-variant stackable (@media (min-width: 1024px) and (min-height: 720px));
 
-/* Dark is the default (values above). Light overrides the same tokens, so every
+/* The values above are the dark theme. Light, the default for visitors, overrides the same tokens, so every
    utility like bg-surface or text-accent-soft switches automatically. The
    data-theme attribute is set by the inline script in index.html before paint. */
 :root {
@@ -30,21 +42,21 @@
 
 :root[data-theme='light'] {
   color-scheme: light;
-  /* Soft mint rather than white: easier on the eyes, still clearly "light". */
-  --color-bg: #e4f1e9;
-  --color-surface: #f1f8f3;
-  --color-border: #c2d9ca;
-  --color-text: #25382d;
-  --color-text-muted: #4c6457;
-  --color-heading: #0a1f13;
-  --color-accent: #065f46;
-  --color-accent-soft: #047857;
-  --color-accent-bg: rgba(5, 150, 105, 0.13);
-  --color-warn: #a14a07;
-  --color-dots: rgba(4, 120, 87, 0.17);
+  /* Soft cream rather than white: easier on the eyes, still clearly "light". */
+  --color-bg: #fdf8f5;
+  --color-surface: #ffffff;
+  --color-border: #ead8cd;
+  --color-text: #5c4f49;
+  --color-text-muted: #75675f;
+  --color-heading: #463a35; /* warm brown: black looked too heavy */
+  --color-accent: #e7794f;
+  --color-accent-soft: #b0441c; /* deeper, so small text stays readable */
+  --color-accent-bg: rgba(231, 121, 79, 0.13);
+  --color-warn: #7a5a00;
+  --color-dots: rgba(176, 68, 28, 0.2);
   --page-glow:
-    radial-gradient(1100px 620px at 0% -8%, rgba(16, 185, 129, 0.16), transparent 60%),
-    radial-gradient(900px 560px at 100% 4%, rgba(52, 211, 153, 0.12), transparent 60%);
+    radial-gradient(1100px 620px at 0% -8%, rgba(231, 121, 79, 0.07), transparent 60%),
+    radial-gradient(900px 560px at 100% 4%, rgba(240, 147, 111, 0.05), transparent 60%);
 }
 
 /* Theme switch uses the View Transitions API (see useTheme.js): the new theme's
@@ -83,11 +95,23 @@ body {
   background-attachment: fixed;
   color: var(--color-text);
   font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  word-spacing: 0.06em; /* Plus Jakarta Sans sets its spaces tight */
+  font-synthesis: none; /* DM Mono stops at 500: use that rather than a smeared fake bold */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* The italic phrase in a headline. */
+.accent-type {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-accent);
+}
+
 ::selection {
   background: var(--color-accent);
-  color: white;
+  color: var(--color-on-accent);
 }

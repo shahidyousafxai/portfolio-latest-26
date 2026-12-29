@@ -33,7 +33,7 @@ function Layer({ name, icon: Icon, title, tech, active, children }) {
       <div className="flex items-center gap-2 border-b border-border px-4 py-2.5">
         <Icon size={15} className={active ? 'text-accent-soft' : 'text-text-muted'} />
         <span className="text-sm font-medium text-heading">{title}</span>
-        <span className="ml-auto truncate font-mono text-[11px] text-text-muted">{tech}</span>
+        <span className="ml-auto truncate font-mono text-sm text-text-muted">{tech}</span>
       </div>
       <div className="px-4 py-3">{children}</div>
     </motion.div>
@@ -56,8 +56,8 @@ function Response({ id }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: EASE, delay: i * 0.07 }}
           >
-            <p className="text-3xl font-semibold tracking-tight text-heading sm:text-4xl">{value}</p>
-            <p className="mt-1 text-xs leading-snug text-text-muted">{label}</p>
+            <p className="text-md font-semibold tracking-tight text-heading">{value}</p>
+            <p className="mt-1 text-sm leading-snug text-text-muted">{label}</p>
           </motion.div>
         ))}
       </div>
@@ -67,9 +67,9 @@ function Response({ id }) {
   if (id === 'experience') {
     return (
       <div>
-        <p className="text-lg font-semibold text-heading">Senior Software Engineer</p>
+        <p className="text-md font-semibold text-heading">Senior Software Engineer</p>
         <p className="text-sm text-text-muted">Maqware Solutions, since April 2023</p>
-        <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-text-muted">
+        <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-text-muted">
           Promoted from Software Engineer
           <ArrowRight size={13} aria-hidden="true" className="text-accent-soft" />
           <span className="font-medium text-accent-soft">Senior</span>
@@ -81,14 +81,14 @@ function Response({ id }) {
   return (
     <div className="flex items-center justify-between gap-4">
       <div>
-        <p className="text-lg font-semibold text-heading">Ready to join now</p>
+        <p className="text-md font-semibold text-heading">Ready to join now</p>
         <p className="mt-1 flex items-center gap-1.5 text-sm text-text-muted">
           <Check size={14} className="text-accent-soft" /> Lahore, Islamabad or remote
         </p>
       </div>
       <a
         href="#contact"
-        className="shrink-0 rounded-full bg-accent px-4 py-2 text-sm font-medium text-bg transition-transform active:scale-95"
+        className="shrink-0 rounded-full bg-accent px-4 py-2 text-sm font-medium text-on-accent transition-transform active:scale-95"
       >
         Hire me
       </a>
@@ -158,7 +158,7 @@ export default function StackScene() {
       <div className="perspective-[1200px]">
         <motion.div style={{ rotateX, rotateY }} className="relative h-[27rem] transform-3d">
           <Layer name="data" icon={Database} title="Database" tech="MongoDB" active={stage === 0}>
-            <div className="font-mono text-xs leading-relaxed">
+            <div className="font-mono text-sm leading-relaxed">
               {request.doc.map(([key, value]) => (
                 <p key={key} className="truncate">
                   <span className="text-text-muted">{key}: </span>
@@ -169,7 +169,7 @@ export default function StackScene() {
           </Layer>
 
           <Layer name="api" icon={Server} title="API" tech="Node.js, Express.js" active={stage === 1}>
-            <p className="flex items-center gap-2 font-mono text-xs">
+            <p className="flex items-center gap-2 font-mono text-sm">
               <span className="font-semibold text-accent-soft">GET</span>
               <span className="truncate text-heading">{request.path}</span>
               <span
@@ -221,7 +221,7 @@ export default function StackScene() {
                 animate={{ opacity: 1, y: 34, scale: 1, z: 90 }}
                 exit={{ opacity: 0, scale: 0.6 }}
                 transition={{ duration: HOP_MS / 1000, ease: [0.65, 0, 0.35, 1] }}
-                className="absolute left-[46%] flex h-7 w-7 items-center justify-center rounded-full bg-accent-soft text-bg"
+                className="absolute left-[46%] flex h-7 w-7 items-center justify-center rounded-full bg-accent text-on-accent"
                 style={{ top: stage === 0 ? '7.75rem' : '14.25rem' }}
               >
                 <ArrowDown size={15} strokeWidth={2.5} />

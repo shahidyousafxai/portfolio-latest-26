@@ -26,14 +26,14 @@ function Skill({ name, selected, onSelect }) {
         aria-pressed={selected}
         onClick={() => onSelect(name)}
         className={`relative cursor-pointer rounded-full border px-3.5 py-1.5 transition-colors active:scale-95 ${
-          selected ? 'border-transparent text-bg' : 'border-border text-heading hover:border-accent-soft'
+          selected ? 'border-transparent text-on-accent' : 'border-border text-heading hover:border-accent-soft'
         }`}
       >
         {selected && (
           <motion.span
             layoutId="skill-pill"
             transition={{ type: 'spring', duration: 0.5, bounce: 0.18 }}
-            className="absolute -inset-px rounded-full bg-accent-soft"
+            className="absolute -inset-px rounded-full bg-accent"
           />
         )}
         <span className="relative">{name}</span>
@@ -62,7 +62,7 @@ function Proof({ skill }) {
         >
           <motion.p
             variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASE } } }}
-            className="mt-1 text-3xl font-semibold tracking-tight text-accent-soft sm:text-4xl"
+            className="mt-1 text-md font-semibold tracking-tight text-accent-soft"
           >
             {skill}
           </motion.p>
@@ -108,12 +108,12 @@ export default function Skills() {
 
   return (
     <section id="skills" className="overflow-x-clip py-20">
-      <div className="mb-16 text-4xl font-semibold tracking-tight sm:text-6xl">
+      <div className="mb-16 text-lg font-semibold tracking-tight">
         <VelocityMarquee items={marquee} className="text-heading" />
       </div>
 
       <div className="mx-auto max-w-6xl px-6">
-        <SectionHeading title="Skills I can back up">
+        <SectionHeading title="Skills I can back up" accentWords={2}>
           Pick an outlined skill to see the projects and jobs where I've used it.
         </SectionHeading>
 

@@ -60,7 +60,7 @@ function AnalyticsVisual() {
     <div ref={ref}>
       <Panel className="flex h-44 gap-4 sm:h-52 lg:h-72 lg:p-6">
         <div className="flex flex-1 flex-col">
-          <div className="flex items-center justify-between font-mono text-[11px] text-text-muted">
+          <div className="flex items-center justify-between font-mono text-sm text-text-muted">
             <span>events / day</span>
             <span className="flex items-center gap-1 text-accent-soft">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-soft" /> tracking
@@ -80,22 +80,22 @@ function AnalyticsVisual() {
             ))}
           </div>
         </div>
-        <div className="hidden w-32 flex-col justify-between rounded-lg border border-border bg-surface p-3 sm:flex">
-          <span className="font-mono text-[11px] text-text-muted">theme font</span>
+        <div className="hidden w-40 flex-col justify-between rounded-lg border border-border bg-surface p-3 sm:flex">
+          <span className="font-mono text-sm text-text-muted">theme font</span>
           <motion.span
             key={font}
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl text-heading"
+            className="text-md text-heading"
             style={{ fontFamily: FONTS[font].family }}
           >
             Aa
           </motion.span>
-          <div className="flex gap-1">
+          <div className="-mx-1.5 flex justify-between">
             {FONTS.map((f, i) => (
               <span
                 key={f.name}
-                className={`rounded px-1.5 py-0.5 text-[10px] transition-colors ${i === font ? 'bg-accent-bg text-accent-soft' : 'text-text-muted'}`}
+                className={`rounded px-1.5 py-0.5 text-sm transition-colors ${i === font ? 'bg-accent-bg text-accent-soft' : 'text-text-muted'}`}
               >
                 {f.name}
               </span>
@@ -113,7 +113,7 @@ function Connector({ live, delay }) {
     <div className="relative mx-auto h-8 w-px bg-border lg:h-20">
       {live && (
         <motion.span
-          className="absolute -left-0.75 h-1.75 w-1.75 rounded-full bg-accent-soft shadow-[0_0_10px_2px_rgba(52,211,153,0.6)]"
+          className="absolute -left-0.75 h-1.75 w-1.75 rounded-full bg-accent-soft shadow-[0_0_10px_2px_rgba(231,121,79,0.6)]"
           animate={{ top: ['100%', '0%'], opacity: [0, 1, 0] }}
           transition={{ duration: 1.3, repeat: Infinity, ease: 'easeInOut', delay }}
         />
@@ -124,17 +124,17 @@ function Connector({ live, delay }) {
 
 function OneApiVisual() {
   const { ref, live } = useLive()
-  const node = 'flex items-center justify-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium'
+  const node = 'flex items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium'
 
   return (
     <div ref={ref}>
       <Panel className="flex h-44 flex-col justify-center lg:h-72 lg:p-7">
         <div className="grid grid-cols-2 gap-3">
           <div className={`${node} border-border bg-surface text-heading`}>
-            <Smartphone size={14} className="text-accent-soft" /> Customer app
+            <Smartphone size={14} className="shrink-0 text-accent-soft max-[399px]:hidden" /> Customer app
           </div>
           <div className={`${node} border-border bg-surface text-heading`}>
-            <Smartphone size={14} className="text-accent-soft" /> Pro app
+            <Smartphone size={14} className="shrink-0 text-accent-soft max-[399px]:hidden" /> Pro app
           </div>
           <Connector live={live} delay={0} />
           <Connector live={live} delay={0.65} />
@@ -162,7 +162,7 @@ function PipelineVisual() {
   return (
     <div ref={ref}>
       <Panel className="flex h-44 flex-col justify-between lg:h-72 lg:p-7">
-        <div className="flex items-center justify-between font-mono text-[11px] text-text-muted">
+        <div className="flex items-center justify-between font-mono text-sm text-text-muted">
           <span>order #4821</span>
           <span className="flex items-center gap-1 text-accent-soft">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-soft" /> live
@@ -185,7 +185,8 @@ function PipelineVisual() {
                 >
                   <Icon size={16} />
                 </span>
-                <span className={`text-[11px] ${i === active ? 'text-heading' : 'text-text-muted'}`}>{label}</span>
+                {/* Phones have room for the current stage's name only. */}
+                <span className={`whitespace-nowrap text-sm ${i === active ? 'text-heading' : 'text-text-muted max-sm:invisible'}`}>{label}</span>
               </div>
             ))}
           </div>
@@ -219,13 +220,13 @@ function LockersVisual() {
                   isOpen ? 'border-accent-soft bg-accent-bg' : 'border-border bg-surface'
                 }`}
               >
-                <span className={`font-mono text-[11px] ${isOpen ? 'text-heading' : 'text-text-muted'}`}>{unit}</span>
+                <span className={`font-mono text-sm ${isOpen ? 'text-heading' : 'text-text-muted'}`}>{unit}</span>
                 <Icon size={14} className={isOpen ? 'text-accent-soft' : 'text-text-muted'} />
               </div>
             )
           })}
         </div>
-        <p className="font-mono text-[11px] text-text-muted">
+        <p className="font-mono text-sm text-text-muted">
           <span className="text-accent-soft">✓ access granted</span> · unit {UNITS[open]}
         </p>
       </Panel>
@@ -254,7 +255,7 @@ function DealsVisual() {
     <div ref={ref}>
       <Panel className="flex h-44 flex-col justify-between lg:h-72 lg:p-7">
         <div className="flex items-center justify-between">
-          <span className="rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs text-heading">Buyer</span>
+          <span className="rounded-md border border-border bg-surface px-2.5 py-1.5 text-sm text-heading">Buyer</span>
           <span className="relative flex flex-1 items-center justify-center">
             <span className="absolute inset-x-3 top-1/2 h-px bg-border" />
             <motion.span
@@ -265,7 +266,7 @@ function DealsVisual() {
               <Handshake size={16} />
             </motion.span>
           </span>
-          <span className="rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs text-heading">Seller</span>
+          <span className="rounded-md border border-border bg-surface px-2.5 py-1.5 text-sm text-heading">Seller</span>
         </div>
         <div className="flex flex-col gap-1">
           {DEAL_CHAT.map((msg, i) => {
@@ -276,7 +277,7 @@ function DealsVisual() {
                 initial={false}
                 animate={i < done ? { opacity: 1, y: 0 } : { opacity: 0, y: 4 }}
                 transition={{ duration: 0.25 }}
-                className={`max-w-[75%] rounded-lg px-2 py-0.5 text-[11px] ${
+                className={`max-w-[85%] rounded-lg px-2 py-0.5 text-sm ${
                   fromBuyer ? 'self-start rounded-bl-sm bg-surface text-text' : 'self-end rounded-br-sm bg-accent-bg text-accent-soft'
                 }`}
               >
@@ -285,15 +286,15 @@ function DealsVisual() {
             )
           })}
         </div>
-        <div className="flex justify-between gap-2">
+        <div className="flex justify-between gap-1 sm:gap-2">
           {DEAL_STEPS.map(({ icon: Icon, label }, i) => (
             <span
               key={label}
-              className={`flex flex-1 items-center justify-center gap-1 rounded-md border px-1.5 py-1.5 text-[11px] transition-colors duration-300 ${
+              className={`flex flex-auto items-center justify-center gap-1 rounded-md border px-0.5 sm:flex-1 sm:px-1.5 py-1.5 text-sm transition-colors duration-300 ${
                 i < done ? 'border-accent/50 bg-accent-bg text-accent-soft' : 'border-border text-text-muted'
               }`}
             >
-              <Icon size={12} /> {label}
+              <Icon size={12} className="shrink-0 max-sm:hidden" /> {label}
             </span>
           ))}
         </div>

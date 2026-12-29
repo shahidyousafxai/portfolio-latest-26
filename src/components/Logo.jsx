@@ -7,7 +7,7 @@ export default function Logo() {
       initial={{ opacity: 0, y: -8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
-      className="group flex items-center font-mono text-lg font-semibold tracking-tight text-heading"
+      className="group flex items-center font-mono text-md font-semibold tracking-tight text-heading"
     >
       <motion.span
         aria-hidden="true"
@@ -17,7 +17,7 @@ export default function Logo() {
       >
         &lt;
       </motion.span>
-      <span className="px-0.5">
+      <span className="px-1 font-accent font-medium italic">
         Shahid<span className="text-accent-soft">.</span>Bahadur
       </span>
       <motion.span

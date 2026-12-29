@@ -12,7 +12,7 @@ function BigName() {
       whileInView="show"
       viewport={{ once: true, amount: 0.4 }}
       variants={{ hidden: {}, show: { transition: { staggerChildren: 0.03 } } }}
-      className="overflow-hidden whitespace-nowrap pt-14 text-center text-[13.5vw] font-semibold leading-none tracking-tighter text-heading"
+      className="overflow-hidden whitespace-nowrap pt-14 text-center text-lg font-semibold leading-none tracking-tighter text-heading"
     >
       {[...NAME].map((letter, i) => (
         <motion.span

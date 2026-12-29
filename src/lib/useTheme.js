@@ -1,17 +1,8 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { flushSync } from 'react-dom'
 
 const STORAGE_KEY = 'theme'
-const META_COLORS = { dark: '#07120c', light: '#e4f1e9' }
-
-function readStored() {
-  try {
-    const value = localStorage.getItem(STORAGE_KEY)
-    return value === 'light' || value === 'dark' ? value : null
-  } catch {
-    return null
-  }
-}
+const META_COLORS = { dark: '#12100f', light: '#fdf8f5' }
 
 function setDom(theme) {
   document.documentElement.dataset.theme = theme
@@ -50,25 +41,11 @@ function switchTheme(next, update, origin) {
 
 /**
  * Current theme ('dark' | 'light') plus a toggle. index.html sets the initial
- * value before paint; this hook keeps React, localStorage and the <html>
- * attribute in sync, and follows the OS setting until the visitor picks one.
+ * value before paint (light unless the visitor chose dark before); this hook
+ * keeps React, localStorage and the <html> attribute in sync.
  */
 export function useTheme() {
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark')
-
-  useEffect(() => {
-    if (readStored()) return
-    const mq = window.matchMedia('(prefers-color-scheme: light)')
-    const onChange = (e) => {
-      const next = e.matches ? 'light' : 'dark'
-      switchTheme(next, () => {
-        setDom(next)
-        setTheme(next)
-      })
-    }
-    mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
-  }, [])
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'light')
 
   /** Pass the click event so the reveal grows from the switch. */
   const toggle = useCallback((event) => {

@@ -26,7 +26,7 @@ export default function ThemeToggle({ className = '' }) {
         initial={false}
         animate={{ x: isDark ? 28 : 0 }}
         transition={{ type: 'spring', stiffness: 500, damping: 32 }}
-        className="absolute left-[3px] top-[3px] flex h-6 w-6 items-center justify-center rounded-full bg-accent text-white shadow-md shadow-accent/30"
+        className="absolute left-[3px] top-[3px] flex h-6 w-6 items-center justify-center rounded-full bg-accent text-on-accent shadow-md shadow-accent/30"
       >
         <motion.span
           key={theme}
