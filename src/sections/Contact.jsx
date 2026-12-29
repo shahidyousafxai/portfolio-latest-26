@@ -17,6 +17,7 @@ import { useEffect, useRef, useState } from 'react'
 import SpotlightCard from '../components/SpotlightCard'
 import { socials } from '../data/socials'
 import { fadeUp, stagger } from '../lib/animations'
+import { RESUME_URL } from '../lib/asset'
 
 const EMAIL = 'shahid.yusafxai@gmail.com'
 const SUBJECT = 'Opportunity for Shahid Bahadur'
@@ -131,7 +132,7 @@ function EmailCard() {
           {copied ? 'Copied!' : 'Copy address'}
         </button>
         <a
-          href="/Shahid_Bahadur_Resume.pdf"
+          href={RESUME_URL}
           download="Shahid_Bahadur_Resume.pdf"
           className="inline-flex items-center gap-2 rounded-full border border-accent/40 px-5 py-2.5 text-sm font-medium text-accent-soft transition-colors hover:border-accent-soft hover:bg-accent-bg"
         >

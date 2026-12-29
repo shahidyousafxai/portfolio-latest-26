@@ -1,3 +1,5 @@
+import { asset } from '../lib/asset'
+
 // `image` is a screenshot in public/projects. Projects without one show `visual`,
 // an animated illustration drawn in ProjectVisuals.jsx.
 export const projects = [
@@ -7,7 +9,7 @@ export const projects = [
     role: 'Frontend Lead · Client Contact',
     visual: 'analytics',
     image: {
-      src: '/projects/ilola.webp',
+      src: asset('projects/ilola.webp'),
       width: 1372,
       height: 756,
       alt: 'ILOLA creator profile with age range, location and follower counts',
@@ -15,7 +17,7 @@ export const projects = [
     featured: true,
     stat: { value: '10,000', label: 'platform users' },
     summary:
-      'Led frontend development and client communication for a Next.js platform that connects brands with creators.',
+      'Built from scratch: a Next.js platform that connects brands with creators. Led the frontend and managed the client.',
     highlights: [
       'Built analytics event tracking to measure user behavior',
       'Designed a per-theme font system for flexible branding',
@@ -29,7 +31,7 @@ export const projects = [
     role: 'Full-Stack · Mobile',
     visual: 'oneApi',
     image: {
-      src: '/projects/rylyf.webp',
+      src: asset('projects/rylyf.webp'),
       width: 1400,
       height: 679,
       alt: 'Rylyf home page: licensed salons come to you, with the app on a phone',
@@ -45,7 +47,7 @@ export const projects = [
     role: 'Frontend',
     visual: 'pipeline',
     image: {
-      src: '/projects/shifterp.webp',
+      src: asset('projects/shifterp.webp'),
       width: 1400,
       height: 648,
       alt: 'ShiftERP page: built for co-packers, not for a single-brand factory',
@@ -60,7 +62,7 @@ export const projects = [
     role: 'Web · Mobile',
     visual: 'lockers',
     image: {
-      src: '/projects/luxelocker.webp',
+      src: asset('projects/luxelocker.webp'),
       width: 1400,
       height: 605,
       alt: 'LuxeLocker home page: premium storage, an extension of your home',

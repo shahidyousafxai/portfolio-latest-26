@@ -3,6 +3,7 @@ import { experience } from '../data/experience'
 import { projects } from '../data/projects'
 import { skillGroups, spokenLanguages } from '../data/skills'
 import { socials } from '../data/socials'
+import { RESUME_URL } from './asset'
 import { proofFor } from './proof'
 
 /*
@@ -17,7 +18,7 @@ const social = (label) => socials.find((s) => s.label === label)
 const list = (items) => new Intl.ListFormat('en', { type: 'conjunction' }).format(items)
 const go = (label, href) => ({ label, href })
 
-const RESUME = { label: 'Download resume', href: '/Shahid_Bahadur_Resume.pdf', download: 'Shahid_Bahadur_Resume.pdf' }
+const RESUME = { label: 'Download resume', href: RESUME_URL, download: 'Shahid_Bahadur_Resume.pdf' }
 const CONTACT = go('Go to contact', '#contact')
 const WHATSAPP = go('WhatsApp', social('WhatsApp').href)
 
@@ -140,7 +141,7 @@ function aboutSkills(known, unknown, question) {
 }
 
 const aboutProject = (p) => ({
-  text: `${p.title} (${p.category}). ${p.summary}${p === featured ? ' He built it from scratch and managed the client.' : ''}`,
+  text: `${p.title} (${p.category}). ${p.summary}`,
   links: [go('See the projects', '#projects')],
 })
 

@@ -5,6 +5,7 @@ import AnimatedCounter from '../components/AnimatedCounter'
 import Magnetic from '../components/Magnetic'
 import StackScene from '../components/StackScene'
 import { socials } from '../data/socials'
+import { RESUME_URL } from '../lib/asset'
 
 const heroStats = [
   { prefix: '~', value: 5, suffix: ' yrs', label: 'Production experience' },
@@ -98,7 +99,7 @@ export default function Hero() {
               </Magnetic>
               <Magnetic>
                 <a
-                  href="/Shahid_Bahadur_Resume.pdf"
+                  href={RESUME_URL}
                   download="Shahid_Bahadur_Resume.pdf"
                   className="inline-flex items-center gap-2 rounded-full border border-accent/40 px-6 py-3 text-sm font-medium text-accent-soft transition-colors hover:border-accent-soft hover:bg-accent-bg active:scale-95"
                 >
