@@ -15,18 +15,18 @@
   --text-lg: clamp(1.75rem, 9vw, 3.5rem); /* the headline of a section */
   --text-lg--line-height: 1.1;
 
-  --color-bg: #12100f;
-  --color-surface: #1b1817;
-  --color-border: #322c29;
-  --color-text: #cfc8c4;
-  --color-text-muted: #9a908b;
-  --color-heading: #f6f2f0;
-  --color-accent: #e7794f;
-  --color-on-accent: #17110e; /* text and icons sitting on the accent */
-  --color-accent-soft: #f0936f;
-  --color-accent-bg: rgba(231, 121, 79, 0.14);
+  --color-bg: #202020;
+  --color-surface: #2a2a29;
+  --color-border: #3d3c3a;
+  --color-text: #d0cec9;
+  --color-text-muted: #a5a29c;
+  --color-heading: #f8f7f4;
+  --color-accent: #c84b31;
+  --color-on-accent: #ffffff; /* text and icons sitting on the accent */
+  --color-accent-soft: #ef8f78; /* lighter, so small text stays readable */
+  --color-accent-bg: rgba(200, 75, 49, 0.2);
   --color-warn: #febc2e;
-  --color-dots: rgba(240, 147, 111, 0.16);
+  --color-dots: rgba(239, 143, 120, 0.16);
 }
 
 /* The values above are the dark theme. Light, the default for visitors, overrides the same tokens, so every
@@ -34,26 +34,21 @@
    data-theme attribute is set by the inline script in index.html before paint. */
 :root {
   color-scheme: dark;
-  --page-glow: linear-gradient(transparent, transparent);
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  /* Soft cream rather than white: easier on the eyes, still clearly "light". */
-  --color-bg: #fdf8f5;
+  --color-bg: #f8f7f4;
   --color-surface: #ffffff;
-  --color-border: #ead8cd;
-  --color-text: #5c4f49;
-  --color-text-muted: #75675f;
-  --color-heading: #463a35; /* warm brown: black looked too heavy */
-  --color-accent: #e7794f;
-  --color-accent-soft: #b0441c; /* deeper, so small text stays readable */
-  --color-accent-bg: rgba(231, 121, 79, 0.13);
+  --color-border: #e2dfd7;
+  --color-text: #4d4c49;
+  --color-text-muted: #696762;
+  --color-heading: #202020;
+  --color-accent: #c84b31;
+  --color-accent-soft: #b0402a; /* deeper, so small text stays readable */
+  --color-accent-bg: rgba(200, 75, 49, 0.1);
   --color-warn: #7a5a00;
-  --color-dots: rgba(176, 68, 28, 0.2);
-  --page-glow:
-    radial-gradient(1100px 620px at 0% -8%, rgba(231, 121, 79, 0.07), transparent 60%),
-    radial-gradient(900px 560px at 100% 4%, rgba(240, 147, 111, 0.05), transparent 60%);
+  --color-dots: rgba(200, 75, 49, 0.2);
 }
 
 /* Theme switch uses the View Transitions API (see useTheme.js): the new theme's
@@ -83,12 +78,8 @@ html.lenis {
 body {
   margin: 0;
   background-color: var(--color-bg);
-  background-image:
-    radial-gradient(circle, var(--color-dots) 1px, transparent 1px),
-    var(--page-glow);
-  background-size:
-    28px 28px,
-    100% 100%;
+  background-image: radial-gradient(circle, var(--color-dots) 1px, transparent 1px);
+  background-size: 28px 28px;
   background-attachment: fixed;
   color: var(--color-text);
   font-family: var(--font-sans);

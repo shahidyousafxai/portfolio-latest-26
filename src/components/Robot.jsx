@@ -37,7 +37,7 @@ export default function Robot({ size = 28, busy = false }) {
       <rect x="1.5" y="18" width="5" height="10" rx="2.5" className="fill-heading" />
       <rect x="33.5" y="18" width="5" height="10" rx="2.5" className="fill-heading" />
       <rect x="5" y="10" width="30" height="26" rx="9" className="fill-accent" />
-      <rect x="9" y="15" width="22" height="15" rx="6.5" fill="#2a1c15" />
+      <rect x="9" y="15" width="22" height="15" rx="6.5" fill="#202020" />
       <motion.g style={{ x, y }}>
         <motion.g
           style={{ transformBox: 'fill-box', transformOrigin: 'center' }}

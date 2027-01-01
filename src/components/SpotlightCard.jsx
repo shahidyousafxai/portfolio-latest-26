@@ -22,7 +22,7 @@ export default function SpotlightCard({ as = 'div', className = '', children }) 
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           background:
-            'radial-gradient(380px circle at var(--x, 50%) var(--y, 50%), rgba(231, 121, 79, 0.13), transparent 45%)',
+            'radial-gradient(380px circle at var(--x, 50%) var(--y, 50%), rgba(200, 75, 49, 0.1), transparent 45%)',
         }}
       />
       <div className="relative h-full">{children}</div>

@@ -113,7 +113,7 @@ function Connector({ live, delay }) {
     <div className="relative mx-auto h-8 w-px bg-border lg:h-20">
       {live && (
         <motion.span
-          className="absolute -left-0.75 h-1.75 w-1.75 rounded-full bg-accent-soft shadow-[0_0_10px_2px_rgba(231,121,79,0.6)]"
+          className="absolute -left-0.75 h-1.75 w-1.75 rounded-full bg-accent-soft shadow-[0_0_10px_2px_rgba(200,75,49,0.6)]"
           animate={{ top: ['100%', '0%'], opacity: [0, 1, 0] }}
           transition={{ duration: 1.3, repeat: Infinity, ease: 'easeInOut', delay }}
         />
